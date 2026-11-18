@@ -373,22 +373,31 @@ spack load fftw%nvhpc@26.3
 
 ### Spackインスタンスを作成する { #create-instance }
 
-次は、ホームディレクトリ配下に自分用のSpackインスタンスを作成する例です。
+次は、ホームディレクトリ配下に自分用のSpackインスタンスを作成する例です。後述の[パブリック・インスタンスとのチェイニングを設定する](#chaining)でパブリック・インスタンスのビルド済みパッケージを参照するため、パブリック・インスタンスと同じバージョン（v1.2.0）のSpackを使用します。
 
 ```bash
 cd $HOME
-git clone SPACK_REPO_URL spack
+git clone --depth=2 --branch v1.2.0 https://github.com/spack/spack.git spack
 cd spack
-git checkout BRANCH_NAME
 ```
 
-利用するリポジトリURLとブランチ名は、管理者の案内に従ってください。
+すでに`$HOME/spack`が存在する場合は、clone先のディレクトリ名を変更し、以降の手順のパスも読み替えてください。
+
+パブリック・インスタンスのSpackが更新された場合は、本ページの記載も更新します。
 
 ### プライベート・インスタンスの環境を読み込む { #load-private-env }
 
 ```bash
 . $HOME/spack/share/spack/setup-env.sh
 ```
+
+読み込んだら、Spackのバージョンを確認します。
+
+```bash
+spack --version
+```
+
+`1.2.0`と表示されることを確認してください。
 
 同じシェルでパブリック・インスタンスとプライベート・インスタンスの`setup-env.sh`を重ねて読み込むと、どちらのSpackを使っているか分かりにくくなります。プライベート・インスタンスを使う場合は、新しいシェルでプライベート側の`setup-env.sh`を読み込むことを推奨します。
 
