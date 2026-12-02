@@ -373,22 +373,31 @@ Use a private instance in the following cases.
 
 ### Create a Spack Instance { #create-instance }
 
-The following example creates a personal Spack instance under your home directory.
+The following example creates a personal Spack instance under your home directory. To refer to prebuilt packages in the public instance as described later in [Configure Chaining with the Public Instance](#chaining), use the same Spack version as the public instance (v1.2.0).
 
 ```bash
 cd $HOME
-git clone SPACK_REPO_URL spack
+git clone --depth=2 --branch v1.2.0 https://github.com/spack/spack.git spack
 cd spack
-git checkout BRANCH_NAME
 ```
 
-Follow administrator guidance for the repository URL and branch name to use.
+If `$HOME/spack` already exists, change the name of the clone destination directory and adjust the paths in the following steps accordingly.
+
+If the Spack version of the public instance is updated, this page will also be updated.
 
 ### Load the Private Instance Environment { #load-private-env }
 
 ```bash
 . $HOME/spack/share/spack/setup-env.sh
 ```
+
+After loading it, check the Spack version.
+
+```bash
+spack --version
+```
+
+Confirm that `1.2.0` is displayed.
 
 If you load both the public instance and private instance `setup-env.sh` files in the same shell, it becomes difficult to tell which Spack is being used. When using a private instance, we recommend opening a new shell and loading the private-side `setup-env.sh`.
 
