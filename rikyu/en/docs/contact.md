@@ -2,6 +2,9 @@
 
 ## AI Chat Support
 
+!!! warning "Scheduled Maintenance: December 25, 2026 (Fri.) 20:00 – December 27, 2026 (Sun.) 24:00 JST"
+    AI Chat Support will be unavailable during this period.
+
 You can ask questions about how to use this system through AI chat. To use it on a separate page, open [this page](./chat.md){ target="_blank" rel="noopener" }.
 
 <section class="section home-section chat-window">

@@ -2,6 +2,9 @@
 
 ## AIチャットサポート
 
+!!! warning "保守予定 2026/12/25(金) 20:00 ~ 12/27(日) 24:00（日本時間）"
+    保守期間中はAIチャットサポートをご利用いただけません。
+
 本システムの利用方法について、AIチャットで質問できます。別ページで利用する場合は、[こちら](./chat.md){ target="_blank" rel="noopener" }からご利用ください。
 
 <section class="section home-section chat-window">
