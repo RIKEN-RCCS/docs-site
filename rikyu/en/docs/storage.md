@@ -111,7 +111,7 @@ The capacity of the group area can be changed in the RIKYU Portal by the project
 
 [RIKYU Portal](https://portal.rikyu.r-ccs.riken.jp/en/usage/){ .md-button .md-button--primary .action-button target="_blank" rel="noopener" }
 
-Log in to the portal and select <span class="text-marker">Usage</span> at the top of the page. Under <span class="text-marker">Storage</span>, click <span class="text-marker">CHANGE QUOTA</span> for the project, enter a <span class="text-marker">New quota (TB)</span>, and click <span class="text-marker">SAVE</span>.
+Log in to the portal and select <span class="text-marker">Project management</span> at the top of the page. Select the project, open the <span class="text-marker">Storage</span> tab, click <span class="text-marker">Change quota</span> for `/data1`, enter a <span class="text-marker">New quota (TiB)</span>, and click <span class="text-marker">Save</span>.
 
 <img width="700" alt="Changing the group area capacity" src="img/storage_quota.svg" style="border: 1px solid #000;">
 
@@ -123,7 +123,7 @@ An increase takes about 5 to 10 minutes to take effect. A decrease takes effect 
 
 !!! note
 
-    The file count (inode) limit cannot be changed in the portal. If you need it changed, request it with a ticket.
+    The file count (inode) limit changes automatically when you change the capacity. It is 10 million at 1 TB and increases by 1 million for each additional 1 TB. If you want to increase only the file count limit, request it with a ticket.
 
 If you need more than 100 TB, the PI or SubPI should request it with a ticket using the link below.
 

@@ -111,7 +111,7 @@ uid=100010(rku00011) gid=200000(rkuser) groups=200000(rkuser),200013(rkp00010)
 
 [理究ポータル](https://portal.rikyu.r-ccs.riken.jp/ja/usage/){ .md-button .md-button--primary .action-button target="_blank" rel="noopener" }
 
-ポータルにログインし、画面上部の<span class="text-marker">利用量</span>を選択します。<span class="text-marker">ストレージ</span>にある課題の<span class="text-marker">容量を変更</span>をクリックし、<span class="text-marker">新しい容量（TB）</span>を入力して<span class="text-marker">変更する</span>をクリックします。
+ポータルにログインし、画面上部の<span class="text-marker">課題管理</span>を選択します。課題を選んで<span class="text-marker">ストレージ</span>のタブを開き、`/data1`の<span class="text-marker">容量を変更</span>をクリックして、<span class="text-marker">新しい容量（TiB）</span>を入力して<span class="text-marker">変更する</span>をクリックします。
 
 <img width="700" alt="グループ領域の容量変更" src="img/storage_quota.svg" style="border: 1px solid #000;">
 
@@ -123,7 +123,7 @@ uid=100010(rku00011) gid=200000(rkuser) groups=200000(rkuser),200013(rkp00010)
 
 !!! note
 
-    ファイル数（inode）の上限は、ポータルからは変更できません。変更が必要な場合はチケットで依頼してください。
+    ファイル数（inode）の上限は、容量を変更すると自動で変わります。1 TBのときは1,000万で、1 TB増やすごとに100万増えます。ファイル数の上限だけを増やしたい場合は、チケットで依頼してください。
 
 100 TBを超える容量が必要な場合は、PIまたはSubPIが次のリンクからチケットで申請してください。
 

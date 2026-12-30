@@ -2,17 +2,91 @@
 
 Only changes that affect how you use the system are listed here (internal configuration changes and maintenance work are not included). Items marked "rolling out" take effect on each compute node as it is restarted.
 
+## December 2026
+
+### 2026-12-30
+
+- **\[Slurm\]** Fixed an issue where repeatedly connecting by SSH to a compute node running your job could cause the second and later connections to stop responding (rolling out).
+
+### 2026-12-28
+
+- **\[Software\]** Removed XPMEM, the mechanism for sharing memory between processes on a node, because it caused node failures and was not stable (rolling out).
+
+### 2026-12-27
+
+- **\[Generative AI\]** Started offering the new model `glm-5.4`. It accepts image input.
+- **\[Slurm\]** Updated Slurm to the 26.11 series (rolling out).
+
+### 2026-12-26
+
+- **\[Generative AI\]** Addressed an issue where `qwen3.6-35b` could stop returning responses. Responses are also generated faster.
+
+### 2026-12-24
+
+- **\[System\]** Updated the node kernel to 7.0.0-1028-nvidia-64k (rolling out). There is no change to how you use the system.
+
+### 2026-12-19
+
+- **\[Generative AI\]** Reduced the time before `kimi-k3.1-pro` starts responding when the same long text is input repeatedly.
+
+### 2026-12-16
+
+- **\[Generative AI\]** Started offering the new model `deepseek-v4.1-flash-1214`. It accepts image input.
+
+### 2026-12-15
+
+- **\[Slurm\]** Set the maximum number of nodes per job to 64 nodes (256 GPUs).
+
+### 2026-12-14
+
+- **\[Slurm\]** Jobs that fail to start because of a problem on the node side are now automatically rerun on other nodes instead of being held.
+
+### 2026-12-11
+
+- **\[Slurm\]** Fixed an issue where the start of jobs using many nodes could keep being delayed by smaller jobs submitted later.
+
+### 2026-12-09
+
+- **\[System\]** Updated the node kernel to 7.0.0-1027-nvidia-64k (rolling out). There is no change to how you use the system.
+
+### 2026-12-01
+
+- **\[Slurm\]** Jobs that can no longer start because a job they depend on failed are now automatically canceled.
+
 ## November 2026
 
-### 2026-11-01
+### 2026-11-27
 
-- **\[System\]** Updated the node kernel to 7.0.0-1024-nvidia-64k (rolling out). There is no change to how you use the system.
+- **\[Generative AI\]** Fixed an issue where requests containing images to `kimi-k3.1-pro` failed with the Responses API (`/v1/responses`).
 
-## November 2026
+### 2026-11-25
+
+- **\[Generative AI\]** Increased the cache capacity of `glm-5.3`.
+
+### 2026-11-20
+
+- **\[Software\]** Added NVIDIA HPC SDK 26.11 as `nvhpc/26.11` and other modules. The default version remains 26.3.
+
+### 2026-11-09
+
+- **\[Storage\]** Changing the capacity of a group area now also changes its file count limit automatically.
+
+### 2026-11-06
+
+- **\[System\]** Updated the node kernel to 7.0.0-1025-nvidia-64k (rolling out). There is no change to how you use the system.
 
 ### 2026-11-05
 
 - **\[Generative AI\]** Started offering the new model `kimi-k3.1-pro`. It accepts image input.
+
+### 2026-11-03
+
+- **\[Portal\]** Added Storage and usage alert screens to "Project management" for project representatives and sub-representatives. The capacity of a group area is now changed under Storage in "Project management".
+- **\[Portal\]** Made the daily usage graph easier to read.
+
+### 2026-11-01
+
+- **\[System\]** Updated the node kernel to 7.0.0-1024-nvidia-64k (rolling out). There is no change to how you use the system.
 
 ## October 2026
 
@@ -42,6 +116,10 @@ Only changes that affect how you use the system are listed here (internal config
 - Stated that storage and the generative AI service are free of charge for the time being.
 
 ## September 2026
+
+### 2026-09-28
+
+- **\[Software\]** Added CUDA Toolkit 13.4 as the `cuda/13.4` module and NVIDIA HPC SDK 26.9 as `nvhpc/26.9` and other modules. The default versions are unchanged.
 
 ### 2026-09-12
 

@@ -39,16 +39,21 @@ module avail
 Example output:
 
 ```text
------------------------- /shared/software/modulefiles ------------------------
-   cuda/12.9.2             (12.9)      nvhpc-hpcx/26.3  (D)
-   cuda/13.2.2             (D:13.2)    nvhpc-hpcx/26.5
-   cuda/13.3.1             (13.3)      nvhpc-nompi/26.3 (D)
-   nvhpc-byo-compiler/26.3 (D)         nvhpc-nompi/26.5
-   nvhpc-byo-compiler/26.5             nvhpc/26.3       (D)
-   nvhpc-hpcx-cuda13/26.3  (D)         nvhpc/26.5
-   nvhpc-hpcx-cuda13/26.5
+------------------------- /shared/software/modulefiles -------------------------
+   cuda/12.9.2              (12.9)      nvhpc-hpcx/26.3   (D)
+   cuda/13.2.2              (D:13.2)    nvhpc-hpcx/26.5
+   cuda/13.3.1              (13.3)      nvhpc-hpcx/26.9
+   cuda/13.4.2              (13.4)      nvhpc-hpcx/26.11
+   nvhpc-byo-compiler/26.3  (D)         nvhpc-nompi/26.3  (D)
+   nvhpc-byo-compiler/26.5              nvhpc-nompi/26.5
+   nvhpc-byo-compiler/26.9              nvhpc-nompi/26.9
+   nvhpc-byo-compiler/26.11             nvhpc-nompi/26.11
+   nvhpc-hpcx-cuda13/26.3   (D)         nvhpc/26.3        (D)
+   nvhpc-hpcx-cuda13/26.5               nvhpc/26.5
+   nvhpc-hpcx-cuda13/26.9               nvhpc/26.9
+   nvhpc-hpcx-cuda13/26.11              nvhpc/26.11
 
------------------------- /usr/share/lmod/lmod/modulefiles --------------------
+----------------------- /usr/share/lmod/lmod/modulefiles -----------------------
    Core/lmod    Core/settarg (D)
 
   Where:

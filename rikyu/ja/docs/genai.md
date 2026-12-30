@@ -15,12 +15,14 @@
 | `qwen3.6-35b`              | 35B          | 256K           | 標準モデル。応答が速く、汎用的に利用できます | [Qwen/Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B){ target="_blank" rel="noopener" } |
 | `qwen3.8-27b`              | 27B          | 256K           | 画像入力に対応する小型モデル             | [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B){ target="_blank" rel="noopener" } |
 | `kimi-k2.6`                | 1T           | 256K           | 大規模モデル                             | [moonshotai/Kimi-K2.6](https://huggingface.co/moonshotai/Kimi-K2.6){ target="_blank" rel="noopener" } |
-| `glm-5.2`                  | 753B         | 1M             | 長いコンテキストを扱えるモデル           | [zai-org/GLM-5.2](https://huggingface.co/zai-org/GLM-5.2){ target="_blank" rel="noopener" } |
-| `glm-5.3`                  | 753B         | 1M             | `glm-5.2`の新バージョン                  | [zai-org/GLM-5.3](https://huggingface.co/zai-org/GLM-5.3){ target="_blank" rel="noopener" } |
+| `glm-5.2`                  | 753B         | 1M             | 長いコンテキストを扱えるモデル。新しい`glm-5.4`があるため、提供を終了する予定です | [zai-org/GLM-5.2](https://huggingface.co/zai-org/GLM-5.2){ target="_blank" rel="noopener" } |
+| `glm-5.3`                  | 753B         | 1M             | `glm-5.2`の新バージョン。新しい`glm-5.4`があるため、提供を終了する予定です | [zai-org/GLM-5.3](https://huggingface.co/zai-org/GLM-5.3){ target="_blank" rel="noopener" } |
 | `glm-5.3-flash`            | 320B         | 1M             | 長いコンテキストと画像入力を扱えるモデル | [zai-org/GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash){ target="_blank" rel="noopener" } |
-| `deepseek-v4.1-flash`      | 552B+196B    | 1M             | 長い入力に適した、画像入力に対応するモデル | [deepseek-ai/DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash){ target="_blank" rel="noopener" } |
-| `deepseek-v4.1-flash-1017` | 552B+196B    | 1M             | `deepseek-v4.1-flash`の重み更新版        | [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017){ target="_blank" rel="noopener" } |
-| `kimi-k3`                  | 2.8T         | 928K           | 最大規模のモデル                         | [moonshotai/Kimi-K3](https://huggingface.co/moonshotai/Kimi-K3){ target="_blank" rel="noopener" } |
+| `glm-5.4`                  | 754B         | 1M             | 長いコンテキストと画像入力を扱える、GLMの新しいモデル | [zai-org/GLM-5.4](https://huggingface.co/zai-org/GLM-5.4){ target="_blank" rel="noopener" } |
+| `deepseek-v4.1-flash`      | 552B+196B    | 1M             | 長い入力に適した、画像入力に対応するモデル。新しい`deepseek-v4.1-flash-1214`があるため、提供を終了する予定です | [deepseek-ai/DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash){ target="_blank" rel="noopener" } |
+| `deepseek-v4.1-flash-1017` | 552B+196B    | 1M             | `deepseek-v4.1-flash`の重み更新版。新しい`deepseek-v4.1-flash-1214`があるため、提供を終了する予定です | [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017){ target="_blank" rel="noopener" } |
+| `deepseek-v4.1-flash-1214` | 552B+196B    | 1M             | `deepseek-v4.1-flash-1017`の重み更新版   | [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214){ target="_blank" rel="noopener" } |
+| `kimi-k3`                  | 2.8T         | 928K           | 最大規模のモデル。新しい`kimi-k3.1-pro`があるため、提供を終了する予定です | [moonshotai/Kimi-K3](https://huggingface.co/moonshotai/Kimi-K3){ target="_blank" rel="noopener" } |
 | `kimi-k3.1-pro`            | 2.8T         | 1M             | `kimi-k3`の新バージョン                  | [moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro){ target="_blank" rel="noopener" } |
 
 パラメータ数は総パラメータ数です。`qwen3.8-27b`を除く各モデルはMoE（Mixture of Experts）モデルであり、1トークンの生成に実際に使われるパラメータ数はこれより少なくなります。コンテキスト長は、本サービスで入力に指定できるトークン数の上限であり、モデル本来の上限とは異なる場合があります。
@@ -29,9 +31,11 @@
 
 `glm-5.2`と`glm-5.3`はテキストのみに対応しています。それ以外のモデルは、テキストに加えて画像入力にも対応しています。
 
+`glm-5.4`は、推論（思考）を無効にできません。`deepseek-v4.1-flash-1214`は、既定の設定では、`deepseek-v4.1-flash`や`deepseek-v4.1-flash-1017`より長く考えてから回答します。
+
 !!! note
 
-    モデルは追加・変更されることがあります。最新の一覧は、発行したAPIキーを使って`/v1/models`から取得できます。取得方法は後述の「curlでの利用」を参照してください。
+    モデルは追加・変更されることがあります。新しいバージョンのモデルの提供を始めると、古いバージョンのモデルは、約1か月後を目安に提供を終了します。早めに新しいモデルへ切り替えてください。最新の一覧は、発行したAPIキーを使って`/v1/models`から取得できます。取得方法は後述の「curlでの利用」を参照してください。
 
 ## APIキーの発行
 
@@ -165,7 +169,7 @@ Cline（Visual Studio Codeの拡張機能）のように、接続先とAPIキー
 - 1回のリクエストで生成されるトークン数の上限（`max_tokens`）は、指定しない場合32,768です。長い入力を与える場合は、入力と`max_tokens`の合計がモデルのコンテキスト長を超えないように`max_tokens`を調整してください。超えるとエラー（HTTP 400）になります。
 - リクエストボディのサイズ上限は32 MBです。
 - リクエストのタイムアウトは600秒です。
-- 公開しているのは`/v1`配下のパスのみです。
+- 利用できるAPIは、`/v1/chat/completions`、`/v1/completions`、`/v1/responses`、`/v1/messages`、`/v1/models`です。モデルによっては、対応していないAPIがあります。
 
 ## 利用料金
 

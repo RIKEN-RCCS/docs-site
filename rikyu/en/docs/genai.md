@@ -15,12 +15,14 @@ This system provides a generative AI service based on large language models (LLM
 | `qwen3.6-35b`              | 35B        | 256K           | Standard model. Fast responses for general use | [Qwen/Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B){ target="_blank" rel="noopener" } |
 | `qwen3.8-27b`              | 27B        | 256K           | Compact model that accepts image input         | [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B){ target="_blank" rel="noopener" } |
 | `kimi-k2.6`                | 1T         | 256K           | Large-scale model                              | [moonshotai/Kimi-K2.6](https://huggingface.co/moonshotai/Kimi-K2.6){ target="_blank" rel="noopener" } |
-| `glm-5.2`                  | 753B       | 1M             | Model for long contexts                        | [zai-org/GLM-5.2](https://huggingface.co/zai-org/GLM-5.2){ target="_blank" rel="noopener" } |
-| `glm-5.3`                  | 753B       | 1M             | Newer version of `glm-5.2`                     | [zai-org/GLM-5.3](https://huggingface.co/zai-org/GLM-5.3){ target="_blank" rel="noopener" } |
+| `glm-5.2`                  | 753B       | 1M             | Model for long contexts. Scheduled to be discontinued because the newer `glm-5.4` is available | [zai-org/GLM-5.2](https://huggingface.co/zai-org/GLM-5.2){ target="_blank" rel="noopener" } |
+| `glm-5.3`                  | 753B       | 1M             | Newer version of `glm-5.2`. Scheduled to be discontinued because the newer `glm-5.4` is available | [zai-org/GLM-5.3](https://huggingface.co/zai-org/GLM-5.3){ target="_blank" rel="noopener" } |
 | `glm-5.3-flash`            | 320B       | 1M             | Model for long contexts and image input        | [zai-org/GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash){ target="_blank" rel="noopener" } |
-| `deepseek-v4.1-flash`      | 552B+196B  | 1M             | Suited to long inputs; accepts image input     | [deepseek-ai/DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash){ target="_blank" rel="noopener" } |
-| `deepseek-v4.1-flash-1017` | 552B+196B  | 1M             | Updated weights of `deepseek-v4.1-flash`       | [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017){ target="_blank" rel="noopener" } |
-| `kimi-k3`                  | 2.8T       | 928K           | Largest model                                  | [moonshotai/Kimi-K3](https://huggingface.co/moonshotai/Kimi-K3){ target="_blank" rel="noopener" } |
+| `glm-5.4`                  | 754B       | 1M             | GLM's newer model for long contexts and image input | [zai-org/GLM-5.4](https://huggingface.co/zai-org/GLM-5.4){ target="_blank" rel="noopener" } |
+| `deepseek-v4.1-flash`      | 552B+196B  | 1M             | Suited to long inputs; accepts image input. Scheduled to be discontinued because the newer `deepseek-v4.1-flash-1214` is available | [deepseek-ai/DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash){ target="_blank" rel="noopener" } |
+| `deepseek-v4.1-flash-1017` | 552B+196B  | 1M             | Updated weights of `deepseek-v4.1-flash`. Scheduled to be discontinued because the newer `deepseek-v4.1-flash-1214` is available | [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017){ target="_blank" rel="noopener" } |
+| `deepseek-v4.1-flash-1214` | 552B+196B  | 1M             | Updated weights of `deepseek-v4.1-flash-1017`  | [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214){ target="_blank" rel="noopener" } |
+| `kimi-k3`                  | 2.8T       | 928K           | Largest model. Scheduled to be discontinued because the newer `kimi-k3.1-pro` is available | [moonshotai/Kimi-K3](https://huggingface.co/moonshotai/Kimi-K3){ target="_blank" rel="noopener" } |
 | `kimi-k3.1-pro`            | 2.8T       | 1M             | Newer version of `kimi-k3`                     | [moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro){ target="_blank" rel="noopener" } |
 
 Parameters are total parameter counts. All models except `qwen3.8-27b` are MoE (Mixture of Experts) models, so the number of parameters actually used to generate a token is smaller. Context length is the maximum number of input tokens accepted by this service, which may differ from the model's native limit.
@@ -29,9 +31,11 @@ All models support reasoning and function calling.
 
 `glm-5.2` and `glm-5.3` accept text only. All other models also accept image input in addition to text.
 
+Reasoning (thinking) cannot be disabled for `glm-5.4`. With the default settings, `deepseek-v4.1-flash-1214` thinks longer before answering than `deepseek-v4.1-flash` and `deepseek-v4.1-flash-1017`.
+
 !!! note
 
-    Models may be added or changed. You can retrieve the current list from `/v1/models` with your API key. See "Using curl" below for how to do this.
+    Models may be added or changed. When a new version of a model becomes available, the older version is discontinued after about one month. Switch to the new model early. You can retrieve the current list from `/v1/models` with your API key. See "Using curl" below for how to do this.
 
 ## Creating an API Key
 
@@ -165,7 +169,7 @@ The names of the settings differ between applications, but any application that 
 - If you do not specify `max_tokens`, the maximum number of tokens generated per request is 32,768. When you send a long input, adjust `max_tokens` so that the input plus `max_tokens` does not exceed the context length of the model. Exceeding it results in an error (HTTP 400).
 - The maximum request body size is 32 MB.
 - The request timeout is 600 seconds.
-- Only paths under `/v1` are publicly available.
+- The available APIs are `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/messages`, and `/v1/models`. Some models do not support all of these APIs.
 
 ## Usage Fees
 
