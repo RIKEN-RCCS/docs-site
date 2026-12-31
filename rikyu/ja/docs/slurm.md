@@ -96,6 +96,18 @@ squeue
     2080       gpu test-job rku00011  R       0:05      1 c072
 ```
 
+割り当てられたメモリ量は、`scontrol show job`の`AllocTRES`で確認します。`squeue`でメモリ量を表示させると、1 GPUのジョブでも400Gと表示されますが、実際の割り当ては最大220Gです。
+
+```bash
+scontrol show job 2080 | grep AllocTRES
+```
+
+終了したジョブの結果は、`sacct`で確認できます。`State`が`OUT_OF_MEMORY`のときは、メモリが足りていません。対処は[ジョブ実行資源](resources.md#choose-gpus)の「GPU数の選び方」を参照してください。
+
+```bash
+sacct -j 2080 --format=JobID,State,Elapsed
+```
+
 ### 対話ジョブ用の計算資源確保
 
 対話ジョブ用の計算資源を`salloc`コマンドで確保します。次の例では、2 GPUを10分間要求します。出力メッセージの`2081`はジョブIDです。

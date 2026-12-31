@@ -482,7 +482,7 @@ For workloads with a large number of small files, taking them into an overlay al
 
 ### Using GPUs { #gpu }
 
-The GPU driver on the host supports CUDA 13.0, so the CUDA toolkit used inside a container must be version 13.0 or earlier.
+The GPU driver on the compute nodes is the 620 series, which supports CUDA 13.5. Choose a CUDA toolkit version of 13.5 or earlier inside the container.
 
 To use a GPU from inside a container, specify the `--nv` option. The following is an example run inside a job with 4 GPUs allocated.
 

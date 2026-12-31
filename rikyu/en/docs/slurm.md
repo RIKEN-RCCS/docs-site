@@ -96,6 +96,18 @@ Example output:
     2080       gpu test-job rku00011  R       0:05      1 c072
 ```
 
+You can check the amount of memory allocated to a job with `AllocTRES` in `scontrol show job`. If you display the memory amount with `squeue`, even a 1-GPU job shows 400G, but the actual allocation is at most 220G.
+
+```bash
+scontrol show job 2080 | grep AllocTRES
+```
+
+You can check the result of a finished job with `sacct`. If `State` is `OUT_OF_MEMORY`, the job ran out of memory. For what to do, see "Choosing the Number of GPUs" in [Job Resources](resources.md#choose-gpus).
+
+```bash
+sacct -j 2080 --format=JobID,State,Elapsed
+```
+
 ### Allocating Compute Resources for an Interactive Job
 
 Allocate compute resources for an interactive job with the `salloc` command. The following example requests 2 GPUs for 10 minutes. The `2081` in the output message is the job ID.

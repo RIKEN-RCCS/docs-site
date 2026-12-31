@@ -2,6 +2,14 @@
 
 Only changes that affect how you use the system are listed here (internal configuration changes and maintenance work are not included). Items marked "rolling out" take effect on each compute node as it is restarted.
 
+## January 2027
+
+### 2027-01-01
+
+- **\[System\]** Started updating the GPU driver on the compute nodes to the 620 series (supporting CUDA 13.5) (rolling out).
+- **\[Slurm\]** Changed how memory is allocated to jobs. A 1-GPU job can use up to 220 GB of CPU memory and about 180 GB of GPU memory. Submit jobs that need more than 220 GB of CPU memory with 2 GPUs. For details, see [Job Resources](resources.md#memory).
+- **\[Slurm\]** Changed the supported GPU counts to 1, 2, and multiples of 4. Submit jobs that ran on 3 GPUs with 2 or 4 GPUs.
+
 ## December 2026
 
 ### 2026-12-30
